@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f7f3">
+    <meta name="description" content="Find your somewhere. Explore thoughtfully picked trips, stays, and experiences around the world with Elsewhere.">
+    <title>Elsewhere — Find your somewhere</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Elsewhere home"><span class="brand-mark" aria-hidden="true">e.</span> elsewhere</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#destinations">Explore</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#journal">Journal</a>
+      </nav>
+      <div class="header-actions">
+        <button class="text-button saved-link" id="saved-toggle" type="button" aria-pressed="false"><span aria-hidden="true">♡</span> Saved <span class="saved-count" id="saved-count">0</span></button>
+        <button class="button button-dark header-cta" type="button" data-open-planner>Plan a trip <span aria-hidden="true">↗</span></button>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-image" role="img" aria-label="A quiet, sunlit coastline in southern Italy"></div>
+        <div class="hero-shade"></div>
+        <div class="hero-content">
+          <div class="eyebrow hero-eyebrow"><span class="eyebrow-dot"></span> A little further, a lot more you</div>
+          <h1 id="hero-title">Find your<br><em>somewhere.</em></h1>
+          <p>Not just a trip. A feeling you’ll bring home.</p>
+          <a class="hero-link" href="#destinations">Find your next escape <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-caption"><span>36° 59' 07.0" N &nbsp; 15° 17' 04.0" E</span><span>Marzamemi, Sicily</span></div>
+        <div class="hero-index"><span>01</span><span class="index-line"></span><span>04</span></div>
+      </section>
+
+      <section class="search-wrap" aria-label="Find a trip">
+        <form class="search-bar" id="search-form">
+          <label class="search-field destination-field">
+            <span class="field-icon" aria-hidden="true">⌖</span>
+            <span class="field-copy"><span class="field-label">Where to?</span><input id="destination-input" name="destination" type="search" placeholder="Anywhere you dream of" autocomplete="off"></span>
+          </label>
+          <label class="search-field">
+            <span class="field-icon calendar-icon" aria-hidden="true">▦</span>
+            <span class="field-copy"><span class="field-label">When</span><input name="date" type="text" placeholder="Add your dates" onfocus="this.type='date'" onblur="if(!this.value)this.type='text'"></span>
+          </label>
+          <label class="search-field travelers-field">
+            <span class="field-icon" aria-hidden="true">♧</span>
+            <span class="field-copy"><span class="field-label">Who’s coming?</span><select name="travelers" aria-label="Number of travelers"><option value="2">2 travelers</option><option value="1">1 traveler</option><option value="3">3 travelers</option><option value="4">4 travelers</option><option value="5">5+ travelers</option></select></span>
+          </label>
+          <button class="search-submit" type="submit" aria-label="Search trips"><span>Find a trip</span><span aria-hidden="true">↗</span></button>
+        </form>
+        <p class="search-hint"><span aria-hidden="true">✳</span> A good trip starts with a little curiosity.</p>
+      </section>
+
+      <section class="destinations section-shell" id="destinations">
+        <div class="section-topline"><span class="eyebrow">THE WORLD, YOUR WAY</span><a class="subtle-link" href="#experiences">See all destinations <span aria-hidden="true">↗</span></a></div>
+        <div class="section-heading">
+          <div><h2>Somewhere is<br><em>calling.</em></h2></div>
+          <p>Little hideaways, big adventures, and all the in-between. Start with a place that feels like you.</p>
+        </div>
+        <div class="filter-row" role="group" aria-label="Filter destinations">
+          <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">All places <span>12</span></button>
+          <button class="filter-chip" type="button" data-filter="coast" aria-pressed="false">By the water</button>
+          <button class="filter-chip" type="button" data-filter="culture" aria-pressed="false">Culture & color</button>
+          <button class="filter-chip" type="button" data-filter="nature" aria-pressed="false">Wild & free</button>
+          <button class="filter-chip" type="button" data-filter="slow" aria-pressed="false">Take it slow</button>
+        </div>
+        <div class="destination-grid" id="destination-grid">
+          <article class="destination-card card-large" data-category="coast slow" data-destination="Amalfi Coast" data-name="Amalfi Coast" data-price="1240">
+            <a class="card-image" href="#experiences" style="--card-image:url('https://images.unsplash.com/photo-1533587851505-d119e13fa0d7?auto=format&fit=crop&w=1200&q=85')" aria-label="Explore the Amalfi Coast"></a>
+            <button class="favorite-button" type="button" aria-label="Save Amalfi Coast" aria-pressed="false">♡</button>
+            <div class="card-overlay"><span class="card-kicker">ITALY · COASTAL DAYS</span><h3>Amalfi Coast</h3><div class="card-meta"><span>Where the road meets the sea</span><span>From $1,240 <small>/ person</small></span></div><button class="book-button" type="button" data-book-trip>Book this trip <span aria-hidden="true">↗</span></button></div>
+          </article>
+          <article class="destination-card" data-category="culture slow" data-destination="Kyoto" data-name="Kyoto" data-price="980">
+            <a class="card-image" href="#experiences" style="--card-image:url('https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=85')" aria-label="Explore Kyoto"></a>
+            <button class="favorite-button" type="button" aria-label="Save Kyoto" aria-pressed="false">♡</button>
+            <div class="card-overlay"><span class="card-kicker">JAPAN · OLD SOUL</span><h3>Kyoto</h3><div class="card-meta"><span>A softer kind of wonder</span><span>From $980 <small>/ person</small></span></div><button class="book-button" type="button" data-book-trip>Book this trip <span aria-hidden="true">↗</span></button></div>
+          </article>
+          <article class="destination-card" data-category="nature" data-destination="Patagonia" data-name="Patagonia" data-price="1890">
+            <a class="card-image" href="#experiences" style="--card-image:url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85')" aria-label="Explore Patagonia"></a>
+            <button class="favorite-button" type="button" aria-label="Save Patagonia" aria-pressed="false">♡</button>
+            <div class="card-overlay"><span class="card-kicker">CHILE · GO A LITTLE WILD</span><h3>Patagonia</h3><div class="card-meta"><span>The long way around</span><span>From $1,890 <small>/ person</small></span></div><button class="book-button" type="button" data-book-trip>Book this trip <span aria-hidden="true">↗</span></button></div>
+          </article>
+          <article class="destination-card" data-category="coast culture" data-destination="Marrakech" data-name="Marrakech" data-price="860">
+            <a class="card-image" href="#experiences" style="--card-image:url('https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=900&q=85')" aria-label="Explore Marrakech"></a>
+            <button class="favorite-button" type="button" aria-label="Save Marrakech" aria-pressed="false">♡</button>
+            <div class="card-overlay"><span class="card-kicker">MOROCCO · A WORLD APART</span><h3>Marrakech</h3><div class="card-meta"><span>Get wonderfully lost</span><span>From $860 <small>/ person</small></span></div><button class="book-button" type="button" data-book-trip>Book this trip <span aria-hidden="true">↗</span></button></div>
+          </article>
+          <article class="destination-card" data-category="coast slow" data-destination="Bali" data-name="Bali" data-price="1120">
+            <a class="card-image" href="#experiences" style="--card-image:url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=85')" aria-label="Explore Bali"></a>
+            <button class="favorite-button" type="button" aria-label="Save Bali" aria-pressed="false">♡</button>
+            <div class="card-overlay"><span class="card-kicker">INDONESIA · ISLAND TIME</span><h3>Bali</h3><div class="card-meta"><span>Find your own rhythm</span><span>From $1,120 <small>/ person</small></span></div><button class="book-button" type="button" data-book-trip>Book this trip <span aria-hidden="true">↗</span></button></div>
+          </article>
+          <article class="destination-card" data-category="nature" data-destination="Iceland" data-name="Iceland" data-price="1560">
+            <a class="card-image" href="#experiences" style="--card-image:url('https://images.unsplash.com/photo-1476610182048-b716b8518aae?auto=format&fit=crop&w=900&q=85')" aria-label="Explore Iceland"></a>
+            <button class="favorite-button" type="button" aria-label="Save Iceland" aria-pressed="false">♡</button>
+            <div class="card-overlay"><span class="card-kicker">ICELAND · EDGE OF THE WORLD</span><h3>Iceland</h3><div class="card-meta"><span>Let the quiet find you</span><span>From $1,560 <small>/ person</small></span></div><button class="book-button" type="button" data-book-trip>Book this trip <span aria-hidden="true">↗</span></button></div>
+          </article>
+          <article class="destination-card" data-category="culture" data-destination="Mexico City" data-name="Mexico City" data-price="740">
+            <a class="card-image" href="#experiences" style="--card-image:url('https://images.unsplash.com/photo-1518105779142-d975f22f1b0a?auto=format&fit=crop&w=900&q=85')" aria-label="Explore Mexico City"></a>
+            <button class="favorite-button" type="button" aria-label="Save Mexico City" aria-pressed="false">♡</button>
+            <div class="card-overlay"><span class="card-kicker">MEXICO · COLOR OUTSIDE THE LINES</span><h3>Mexico City</h3><div class="card-meta"><span>All heart, all hours</span><span>From $740 <small>/ person</small></span></div><button class="book-button" type="button" data-book-trip>Book this trip <span aria-hidden="true">↗</span></button></div>
+          </article>
+          <article class="destination-card" data-category="coast" data-destination="Greek Islands" data-name="Greek Islands" data-price="1320">
+            <a class="card-image" href="#experiences" style="--card-image:url('https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=900&q=85')" aria-label="Explore the Greek Islands"></a>
+            <button class="favorite-button" type="button" aria-label="Save Greek Islands" aria-pressed="false">♡</button>
+            <div class="card-overlay"><span class="card-kicker">GREECE · SUN-DRENCHED DAYS</span><h3>Greek Islands</h3><div class="card-meta"><span>A slower shade of blue</span><span>From $1,320 <small>/ person</small></span></div><button class="book-button" type="button" data-book-trip>Book this trip <span aria-hidden="true">↗</span></button></div>
+          </article>
+          <article class="destination-card" data-category="culture slow" data-destination="Lisbon" data-name="Lisbon" data-price="920">
+            <a class="card-image" href="#experiences" style="--card-image:url('https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=900&q=85')" aria-label="Explore Lisbon"></a>
+            <button class="favorite-button" type="button" aria-label="Save Lisbon" aria-pressed="false">♡</button>
+            <div class="card-overlay"><span class="card-kicker">PORTUGAL · CITY BY THE SEA</span><h3>Lisbon</h3><div class="card-meta"><span>Golden hour, every hour</span><span>From $920 <small>/ person</small></span></div><button class="book-button" type="button" data-book-trip>Book this trip <span aria-hidden="true">↗</span></button></div>
+          </article>
+          <article class="destination-card" data-category="nature" data-destination="Tanzania" data-name="Tanzania" data-price="2340">
+            <a class="card-image" href="#experiences" style="--card-image:url('https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=900&q=85')" aria-label="Explore Tanzania"></a>
+            <button class="favorite-button" type="button" aria-label="Save Tanzania" aria-pressed="false">♡</button>
+            <div class="card-overlay"><span class="card-kicker">TANZANIA · INTO THE WILD</span><h3>Tanzania</h3><div class="card-meta"><span>A safari to remember</span><span>From $2,340 <small>/ person</small></span></div><button class="book-button" type="button" data-book-trip>Book this trip <span aria-hidden="true">↗</span></button></div>
+          </article>
+          <article class="destination-card" data-category="culture" data-destination="New York" data-name="New York" data-price="1080">
+            <a class="card-image" href="#experiences" style="--card-image:url('https://images.unsplash.com/photo-1485871981521-5b1fd3805eee?auto=format&fit=crop&w=900&q=85')" aria-label="Explore New York"></a>
+            <button class="favorite-button" type="button" aria-label="Save New York" aria-pressed="false">♡</button>
+            <div class="card-overlay"><span class="card-kicker">USA · THE CITY THAT SPARKS</span><h3>New York</h3><div class="card-meta"><span>Stay up a little later</span><span>From $1,080 <small>/ person</small></span></div><button class="book-button" type="button" data-book-trip>Book this trip <span aria-hidden="true">↗</span></button></div>
+          </article>
+          <article class="destination-card" data-category="nature slow" data-destination="Swiss Alps" data-name="Swiss Alps" data-price="1760">
+            <a class="card-image" href="#experiences" style="--card-image:url('https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=900&q=85')" aria-label="Explore the Swiss Alps"></a>
+            <button class="favorite-button" type="button" aria-label="Save Swiss Alps" aria-pressed="false">♡</button>
+            <div class="card-overlay"><span class="card-kicker">SWITZERLAND · HIGHER GROUND</span><h3>Swiss Alps</h3><div class="card-meta"><span>Room to breathe again</span><span>From $1,760 <small>/ person</small></span></div><button class="book-button" type="button" data-book-trip>Book this trip <span aria-hidden="true">↗</span></button></div>
+          </article>
+        </div>
+        <p class="empty-state" id="empty-state" hidden>No places match that search just yet. Try another destination.</p>
+        <div class="center-action"><a class="button button-outline" href="#experiences">Wander a little more <span aria-hidden="true">↗</span></a></div>
+      </section>
+
+      <section class="travel-styles section-shell" aria-labelledby="styles-title">
+        <div class="section-topline"><span class="eyebrow">GO WITH A FEELING</span><span class="promise-aside">No wrong turns here.</span></div>
+        <div class="styles-heading"><h2 id="styles-title">A few good ways<br>to <em>get away.</em></h2><p>Pick a mood, not a checklist. The right trip has a way of finding you.</p></div>
+        <div class="styles-grid">
+          <article class="style-card">
+            <div class="style-photo" role="img" aria-label="A table set for a long Italian lunch" style="--style-image:url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=85')"></div>
+            <div class="style-card-copy"><span>FOR THE CURIOUS</span><h3>Follow the flavor</h3><p>Market mornings, neighborhood tables, and one more little bite.</p><button type="button" data-filter-destinations="culture">Find a food & culture trip <span aria-hidden="true">↗</span></button></div>
+          </article>
+          <article class="style-card">
+            <div class="style-photo" role="img" aria-label="A peaceful coastline and blue water" style="--style-image:url('https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1000&q=85')"></div>
+            <div class="style-card-copy"><span>FOR A DEEP BREATH</span><h3>Take the slow road</h3><p>Fewer plans, longer lunches, and nowhere you need to be.</p><button type="button" data-filter-destinations="slow">Find a slower escape <span aria-hidden="true">↗</span></button></div>
+          </article>
+          <article class="style-card">
+            <div class="style-photo" role="img" aria-label="A hiker looking out over a dramatic mountain range" style="--style-image:url('https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1000&q=85')"></div>
+            <div class="style-card-copy"><span>FOR THE WIDE-EYED</span><h3>Go a little wild</h3><p>Big skies, dusty boots, and stories worth the long way home.</p><button type="button" data-filter-destinations="nature">Find a wild adventure <span aria-hidden="true">↗</span></button></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="planner-banner" id="experiences">
+        <div class="planner-photo" role="img" aria-label="A traveler exploring a quiet mountain landscape"></div>
+        <div class="planner-copy">
+          <span class="eyebrow">YOUR TRIP, YOUR KIND OF MAGIC</span>
+          <h2>Tell us what<br>you’re <em>feeling.</em></h2>
+          <p>Sun on your shoulders? A city that stays up late? Our little AI travel companion turns your daydreams into a trip that feels like yours.</p>
+          <button class="button button-light" type="button" data-open-planner>Meet your AI travel buddy <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="planner-stamp" aria-hidden="true"><span>✳</span><small>MADE FOR<br>THE WAY<br>YOU WANDER</small></div>
+      </section>
+
+      <section class="promise-section section-shell" id="how-it-works">
+        <div class="section-topline"><span class="eyebrow">THE ELSEWHERE DIFFERENCE</span><span class="promise-aside">Good journeys. Good people. Good stories.</span></div>
+        <div class="promise-grid">
+          <article><span class="promise-number">01 /</span><span class="promise-icon" aria-hidden="true">✳</span><h3>Picked with feeling</h3><p>Places and stays with a little soul. Never just another pin on a map.</p></article>
+          <article><span class="promise-number">02 /</span><span class="promise-icon" aria-hidden="true">⌁</span><h3>More local, less usual</h3><p>Meet the people, find the tiny places, and see a destination from the inside.</p></article>
+          <article><span class="promise-number">03 /</span><span class="promise-icon" aria-hidden="true">♡</span><h3>Here for the whole trip</h3><p>Real humans and a helpful AI companion, from the first idea to the way home.</p></article>
+        </div>
+      </section>
+
+      <section class="faq-section section-shell" aria-labelledby="faq-title">
+        <div class="faq-intro"><span class="eyebrow">A FEW GOOD THINGS TO KNOW</span><h2 id="faq-title">Before you<br><em>take off.</em></h2><p>Planning should feel exciting, not like homework. Here are a few answers to get you going.</p><button type="button" class="subtle-link faq-ask" data-open-planner>Ask the travel buddy <span aria-hidden="true">↗</span></button></div>
+        <div class="faq-list">
+          <details><summary>How do I book one of these trips?<span aria-hidden="true">+</span></summary><p>Choose “Book this trip” on a destination card, add your date and traveler details, and review the estimate. This preview site demonstrates the booking flow; it does not place a reservation or process payment.</p></details>
+          <details><summary>What does the price include?<span aria-hidden="true">+</span></summary><p>Prices shown are illustrative starting estimates per person, not live quotes. Check inclusions, availability, and final pricing with a travel provider before you book.</p></details>
+          <details><summary>Can you help me plan somewhere else?<span aria-hidden="true">+</span></summary><p>Absolutely. Use the trip search or tell Elsewhere’s travel-planner demo what you have in mind. The current assistant offers sample ideas and does not check live flights or availability.</p></details>
+          <details><summary>Can I travel with a group or change my dates?<span aria-hidden="true">+</span></summary><p>Yes. The trip form lets you choose a departure date and up to five travelers. For larger groups or custom dates, share your idea with the planner and make arrangements directly with a provider.</p></details>
+        </div>
+      </section>
+
+      <section class="journal-section" id="journal">
+        <div class="journal-image" role="img" aria-label="A pastel-colored street in a sunny Mediterranean town"></div>
+        <div class="journal-content"><span class="eyebrow">A POSTCARD FROM SOMEWHERE</span><h2>Go where the<br><em>good stories are.</em></h2><p>Little notes from the road, thoughtful guides, and places we can’t stop thinking about.</p><a class="subtle-link" href="#destinations">Take a look around <span aria-hidden="true">↗</span></a></div>
+        <span class="journal-mark" aria-hidden="true">e.</span>
+      </section>
+
+      <section class="newsletter section-shell">
+        <div><span class="eyebrow">A LITTLE INSPIRATION, SOMETIMES</span><h2>Good places find<br><em>good people.</em></h2></div>
+        <form id="newsletter-form"><label for="newsletter-email">Postcards, not spam. Pinky promise.</label><div class="newsletter-input"><input id="newsletter-email" type="email" placeholder="Your email address" required><button type="submit" aria-label="Subscribe">↗</button></div><p>By subscribing, you agree to receive the occasional Elsewhere note.</p></form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#"><span class="brand-mark" aria-hidden="true">e.</span> elsewhere</a>
+      <p>For the places that stay with you.</p>
+      <div class="footer-links"><a href="#destinations">Explore</a><a href="#how-it-works">Our story</a><a href="mailto:hello@elsewhere.example">Say hello</a></div>
+      <span class="copyright">© 2026 Elsewhere Travel Co.</span>
+    </footer>
+
+    <button class="assistant-fab" type="button" data-open-planner aria-label="Open AI travel assistant"><span aria-hidden="true">✳</span><span>Ask Elsewhere</span></button>
+    <div class="planner-backdrop" id="planner-backdrop" hidden></div>
+    <aside class="planner-panel" id="planner-panel" aria-labelledby="planner-title" aria-hidden="true">
+      <div class="planner-panel-head"><a class="brand" href="#"><span class="brand-mark" aria-hidden="true">e.</span> elsewhere</a><button class="close-planner" id="close-planner" type="button" aria-label="Close travel assistant">×</button></div>
+      <div class="planner-panel-content">
+        <div class="assistant-avatar" aria-hidden="true">✳</div>
+        <span class="eyebrow">YOUR LITTLE TRAVEL COMPANION</span>
+        <h2 id="planner-title">Let’s dream<br><em>somewhere up.</em></h2>
+        <p class="assistant-intro">Tell me what a perfect trip feels like. I’ll help you find a place to start.</p>
+        <div class="suggestion-list" aria-label="Try asking">
+          <button type="button" class="suggestion-chip">A quiet beach, somewhere warm</button>
+          <button type="button" class="suggestion-chip">A long weekend full of good food</button>
+          <button type="button" class="suggestion-chip">Somewhere wild and far away</button>
+        </div>
+        <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
+      </div>
+      <form class="chat-form" id="chat-form"><label class="visually-hidden" for="chat-input">Describe your dream trip</label><textarea id="chat-input" rows="1" placeholder="I’m dreaming of..." required></textarea><button type="submit" aria-label="Send message">↑</button><span class="chat-note">A little inspiration from Elsewhere AI. Always check trip details before booking.</span></form>
+    </aside>
+    <dialog class="booking-dialog" id="booking-dialog" aria-labelledby="booking-title">
+      <div class="booking-head"><span class="eyebrow">YOUR NEXT SOMEWHERE</span><button class="close-planner" type="button" data-close-booking aria-label="Close booking form">×</button></div>
+      <form class="booking-form" id="booking-form">
+        <h2 id="booking-title">Make it <em>happen.</em></h2>
+        <p>Start your booking request for <strong id="booking-destination">somewhere</strong>.</p>
+        <label for="booking-date">Departure date</label>
+        <input id="booking-date" name="date" type="date" required>
+        <label for="booking-travelers">Travelers</label>
+        <select id="booking-travelers" name="travelers">
+          <option value="1">1 traveler</option><option value="2" selected>2 travelers</option><option value="3">3 travelers</option><option value="4">4 travelers</option><option value="5">5 travelers</option>
+        </select>
+        <label for="booking-email">Email address</label>
+        <input id="booking-email" name="email" type="email" placeholder="you@example.com" required>
+        <div class="booking-total"><span>Estimated trip total <small>from-price × travelers</small></span><strong id="booking-total">$0</strong></div>
+        <button class="button button-dark booking-submit" type="submit">Continue booking <span aria-hidden="true">↗</span></button>
+        <p class="booking-note">Demo checkout only — prices are estimates and no booking or payment is processed.</p>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
